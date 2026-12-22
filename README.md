@@ -1,4 +1,4 @@
-# qx-rule
+# Geminilyqx-rule
 
 把 [MagicRule](https://magicrule.pages.dev/#/c/QuantumultX) QuantumultX 分类里常用的 15 条分流规则同步到 GitHub，方便在 Quantumult X 里用稳定的 raw 直链引用。
 
@@ -13,9 +13,9 @@
 在配置文件的 `[filter_remote]` 段加入需要的规则，例如：
 
 ```ini
-https://raw.githubusercontent.com/magemini/qx-rule/main/rules/Advertising.list, tag=Advertising, force-policy=REJECT, update-interval=86400, enabled=true
-https://raw.githubusercontent.com/magemini/qx-rule/main/rules/Google.list, tag=Google, force-policy=台湾, update-interval=86400, enabled=true
-https://raw.githubusercontent.com/magemini/qx-rule/main/rules/WeChat.list, tag=WeChat, force-policy=DIRECT, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Advertising.list, tag=Advertising, force-policy=REJECT, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Google.list, tag=Google, force-policy=台湾, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/WeChat.list, tag=WeChat, force-policy=DIRECT, update-interval=86400, enabled=true
 ```
 
 把 `force-policy` 换成你自己配置里的策略组名即可；不写 `force-policy` 时，使用规则文件内自带的策略名（即规则名本身），需要在 `[policy]` 里有同名策略组。注意顺序：去广告规则放前面，直连规则（WeChat、PayPal、China）按原配置顺序排。
