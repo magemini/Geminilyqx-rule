@@ -68,7 +68,7 @@ def looks_like_rule_list(data: bytes) -> bool:
     return any(marker in text for marker in markers)
 
 
-MAX_FILE_BYTES = 2_500_000
+MAX_FILE_BYTES = 50_000_000  # keep each rule in a single file
 
 
 def rule_files(name: str, data: bytes) -> list:

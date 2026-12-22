@@ -1,17 +1,11 @@
 {
-  "generated_at": "2026-12-22T08:52:56.540776+00:00",
+  "generated_at": "2026-12-22T09:03:42.972077+00:00",
   "source": "https://magicrule.pages.dev/#/c/QuantumultX",
   "rules": [
     {
       "name": "Advertising",
       "chinese_name": "去广告",
-      "file": [
-        "rules/Advertising-1.list",
-        "rules/Advertising-2.list",
-        "rules/Advertising-3.list",
-        "rules/Advertising-4.list",
-        "rules/Advertising-5.list"
-      ],
+      "file": "rules/Advertising.list",
       "upstream_url": "https://magicrule.pages.dev/data/_shared/artifacts/Advertising_rules_1cf7e3cc4c64d6c0.list",
       "index_total_line_count": 256546,
       "index_rule_updated_at": "2026-12-18T20:30:42+08:00",
