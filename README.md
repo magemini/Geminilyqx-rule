@@ -4,7 +4,7 @@
 
 同步的规则：Advertising、Google、Gemini、AppleIntelligence、Apple、OpenAI、Netflix、GlobalMedia、WeChat、CHT、Line、PayPal、China、BiliBili、GitHub。
 
-- 规则文件在 `rules/` 目录，一条规则一个 `.list` 文件，文件名即规则名，如 `rules/WeChat.list`。
+- 规则文件在 `rules/` 目录，一条规则一个 `.list` 文件，文件名即规则名，如 `rules/WeChat.list`。Advertising 太大（约 11 MB），拆成 `Advertising-1.list` 到 `Advertising-5.list` 五个文件，引用时五条都要加，策略都用 REJECT。
 - `sources.json` 记录每条规则当前的上游直链；`index.json` 记录中文名、条数、更新时间和同步状态。
 - 每天自动同步一次，有变化才提交。MagicRule 会挡 GitHub Actions 的 IP（拉取返回 404），所以同步不在 Actions 里跑，仓库里的 workflow 已在脚本中设为跳过。
 
@@ -13,7 +13,11 @@
 在配置文件的 `[filter_remote]` 段加入需要的规则，例如：
 
 ```ini
-https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Advertising.list, tag=Advertising, force-policy=REJECT, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Advertising-1.list, tag=Advertising-1, force-policy=REJECT, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Advertising-2.list, tag=Advertising-2, force-policy=REJECT, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Advertising-3.list, tag=Advertising-3, force-policy=REJECT, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Advertising-4.list, tag=Advertising-4, force-policy=REJECT, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Advertising-5.list, tag=Advertising-5, force-policy=REJECT, update-interval=86400, enabled=true
 https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Google.list, tag=Google, force-policy=台湾, update-interval=86400, enabled=true
 https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/WeChat.list, tag=WeChat, force-policy=DIRECT, update-interval=86400, enabled=true
 ```

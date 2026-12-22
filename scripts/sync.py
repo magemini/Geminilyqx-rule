@@ -68,6 +68,38 @@ def looks_like_rule_list(data: bytes) -> bool:
     return any(marker in text for marker in markers)
 
 
+MAX_FILE_BYTES = 2_500_000
+
+
+def rule_files(name: str, data: bytes) -> list:
+    """Return [(filename, content)] splitting oversized lists into parts.
+
+    A single huge file (e.g. Advertising, ~11 MB) cannot be pushed through
+    the GitHub connector (HTTP 413), so it is stored as name-1.list,
+    name-2.list, ... and referenced as several filter_remote entries.
+    """
+    if len(data) <= MAX_FILE_BYTES:
+        return [(f"{name}.list", data)]
+    lines = data.splitlines(keepends=True)
+    parts = []
+    current = []
+    size = 0
+    for line in lines:
+        if size + len(line) > MAX_FILE_BYTES and current:
+            parts.append(b"".join(current))
+            current, size = [], 0
+        current.append(line)
+        size += len(line)
+    if current:
+        parts.append(b"".join(current))
+    total = len(parts)
+    result = []
+    for i, part in enumerate(parts, 1):
+        header = f"# NAME: {name} (part {i}/{total})\n".encode()
+        result.append((f"{name}-{i}.list", header + part))
+    return result
+
+
 def main() -> int:
     if os.environ.get("GITHUB_ACTIONS"):
         # MagicRule returns 404 to GitHub Actions IPs, so the workflow in
@@ -102,7 +134,7 @@ def main() -> int:
         entry = {
             "name": name,
             "chinese_name": meta.get("chinese_name"),
-            "file": f"rules/{name}.list",
+            "file": prev.get("file", f"rules/{name}.list"),
             "upstream_url": url,
             "index_total_line_count": meta.get("total_line_count"),
             "index_rule_updated_at": meta.get("rule_updated_at"),
@@ -126,14 +158,21 @@ def main() -> int:
             continue
 
         sha = hashlib.sha256(data).hexdigest()
-        target = RULES_DIR / f"{name}.list"
-        changed = sha != prev.get("content_sha256") or not target.exists()
+        files = rule_files(name, data)
+        entry["file"] = [f"rules/{fn}" for fn, _ in files]
+        if len(files) == 1:
+            entry["file"] = entry["file"][0]
+        changed = sha != prev.get("content_sha256") or any(
+            not (RULES_DIR / fn).exists() for fn, _ in files
+        )
         if changed:
-            tmp = target.with_suffix(".list.tmp")
-            tmp.write_bytes(data)
-            tmp.replace(target)
+            for fn, content in files:
+                target = RULES_DIR / fn
+                tmp = target.with_suffix(".list.tmp")
+                tmp.write_bytes(content)
+                tmp.replace(target)
             entry["content_index_updated_at"] = meta.get("rule_updated_at")
-            print(f"{name}: updated ({len(data)} bytes)")
+            print(f"{name}: updated ({len(data)} bytes, {len(files)} file(s))")
         else:
             # Content unchanged. If the index says the rule was updated
             # after the version we hold, the hashed link is probably stale.
