@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Sync selected QuantumultX rules from MagicRule into rules/.
+
+Upstream direct links contain a content hash and are only shown on the
+MagicRule site after human verification, so they are recorded manually in
+sources.json. This script fetches those links daily, checks the public
+index for upstream updates, and flags rules whose link may be stale
+(upstream updated but the fetched content did not change, or link failed).
+Flagged rules keep their last good file until sources.json is refreshed.
+"""
+
+import hashlib
+import json
+import sys
+import time
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCES_FILE = ROOT / "sources.json"
+INDEX_OUT = ROOT / "index.json"
+RULES_DIR = ROOT / "rules"
+MAGICRULE_INDEX = "https://magicrule.pages.dev/data/index/QuantumultX.json"
+USER_AGENT = "magicrule-qx-sync/1.0 (personal rule mirror; daily)"
+
+
+def fetch(url: str, retries: int = 2) -> bytes:
+    last_err = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return resp.read()
+        except Exception as err:  # noqa: BLE001 - report and retry
+            last_err = err
+            if attempt < retries:
+                time.sleep(2 * (attempt + 1))
+    raise last_err
+
+
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def looks_like_rule_list(data: bytes) -> bool:
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    if "<html" in text[:512].lower():
+        return False
+    markers = ("HOST,", "HOST-SUFFIX,", "HOST-KEYWORD,", "IP-CIDR,", "IP6-CIDR,", "URL-REGEX,")
+    return any(marker in text for marker in markers)
+
+
+def main() -> int:
+    sources = load_json(SOURCES_FILE, {}).get("rules", [])
+    if not sources:
+        print("sources.json has no rules", file=sys.stderr)
+        return 1
+
+    # Public index: names / counts / update times for all QuantumultX rules.
+    index_by_name = {}
+    try:
+        index = json.loads(fetch(MAGICRULE_INDEX).decode("utf-8"))
+        for rule in index.get("rules", []):
+            index_by_name[rule.get("name")] = rule
+        print(f"index ok: {index.get('total')} rules, updated {index.get('updated_at')}")
+    except Exception as err:  # noqa: BLE001
+        print(f"warning: could not fetch MagicRule index: {err}", file=sys.stderr)
+
+    previous = {r["name"]: r for r in load_json(INDEX_OUT, {}).get("rules", [])}
+    RULES_DIR.mkdir(exist_ok=True)
+
+    results = []
+    for source in sources:
+        name = source["name"]
+        url = source["url"]
+        meta = index_by_name.get(name, {})
+        prev = previous.get(name, {})
+        entry = {
+            "name": name,
+            "chinese_name": meta.get("chinese_name"),
+            "file": f"rules/{name}.list",
+            "upstream_url": url,
+            "index_total_line_count": meta.get("total_line_count"),
+            "index_rule_updated_at": meta.get("rule_updated_at"),
+            "content_sha256": prev.get("content_sha256"),
+            "content_index_updated_at": prev.get("content_index_updated_at"),
+            "needs_link_refresh": False,
+            "status": "ok",
+        }
+
+        try:
+            data = fetch(url)
+            if not looks_like_rule_list(data):
+                raise ValueError("response does not look like a QX rule list")
+        except Exception as err:  # noqa: BLE001
+            entry["status"] = "fetch_failed_kept_previous"
+            entry["needs_link_refresh"] = True
+            entry["error"] = str(err)
+            print(f"{name}: fetch failed ({err}); keeping previous file")
+            results.append(entry)
+            time.sleep(0.5)
+            continue
+
+        sha = hashlib.sha256(data).hexdigest()
+        target = RULES_DIR / f"{name}.list"
+        changed = sha != prev.get("content_sha256") or not target.exists()
+        if changed:
+            tmp = target.with_suffix(".list.tmp")
+            tmp.write_bytes(data)
+            tmp.replace(target)
+            entry["content_index_updated_at"] = meta.get("rule_updated_at")
+            print(f"{name}: updated ({len(data)} bytes)")
+        else:
+            # Content unchanged. If the index says the rule was updated
+            # after the version we hold, the hashed link is probably stale.
+            idx_time = meta.get("rule_updated_at")
+            held_time = prev.get("content_index_updated_at")
+            if idx_time and held_time and idx_time > held_time:
+                entry["needs_link_refresh"] = True
+                entry["status"] = "upstream_updated_link_may_be_stale"
+                print(f"{name}: upstream updated at {idx_time}, link may be stale")
+            else:
+                print(f"{name}: unchanged")
+        entry["content_sha256"] = sha
+        results.append(entry)
+        time.sleep(0.5)  # be gentle with the upstream site
+
+    output = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "source": "https://magicrule.pages.dev/#/c/QuantumultX",
+        "rules": results,
+    }
+    INDEX_OUT.write_text(
+        json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+    stale = [r["name"] for r in results if r["needs_link_refresh"]]
+    if stale:
+        print(f"needs link refresh: {', '.join(stale)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
