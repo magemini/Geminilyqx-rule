@@ -6,7 +6,7 @@
 
 - 规则文件在 `rules/` 目录，一条规则一个 `.list` 文件，文件名即规则名，如 `rules/WeChat.list`。
 - `sources.json` 记录每条规则当前的上游直链；`index.json` 记录中文名、条数、更新时间和同步状态。
-- GitHub Actions 每天自动拉取，有变化才提交；也可以在 Actions 页面手动运行 **Sync MagicRule QuantumultX rules** 立即同步。
+- 每天自动同步一次，有变化才提交。MagicRule 会挡 GitHub Actions 的 IP（拉取返回 404），所以同步不在 Actions 里跑，仓库里的 workflow 已在脚本中设为跳过。
 
 ## 在 Quantumult X 中引用
 

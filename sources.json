@@ -1,66 +1,66 @@
 {
-    "note": "Direct links contain a content hash and are only shown on MagicRule after human verification. Refresh a link here when index.json marks the rule needs_link_refresh.",
-    "rules": [
-        {
-            "name": "Advertising",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/Advertising_rules_e9d8d8f6f0c7a47b.list"
-        },
-        {
-            "name": "Google",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/Google_rules_d112ba3d7f1dd63b.list"
-        },
-        {
-            "name": "Gemini",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/Gemini_rules_636eeb64c51e7ee6.list"
-        },
-        {
-            "name": "AppleIntelligence",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/AppleIntelligence_rules_1c1e7b8bbf9f5b09.list"
-        },
-        {
-            "name": "Apple",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/Apple_rules_60fc94eb42cdb5a8.list"
-        },
-        {
-            "name": "OpenAI",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/OpenAI_rules_194f9925afa57744.list"
-        },
-        {
-            "name": "Netflix",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/Netflix_rules_1b7a0a6d2c46f2c7.list"
-        },
-        {
-            "name": "GlobalMedia",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/GlobalMedia_rules_b0cfd2e1f6b04cd9.list"
-        },
-        {
-            "name": "WeChat",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/WeChat_rules_5edae392a8febe8e.list"
-        },
-        {
-            "name": "CHT",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/CHT_rules_3fc0aea858a0f6b8.list"
-        },
-        {
-            "name": "Line",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/Line_rules_f82449963c701072.list"
-        },
-        {
-            "name": "PayPal",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/PayPal_rules_e65785ef05aceb5a.list"
-        },
-        {
-            "name": "China",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/China_rules_6e35a06d62eb6e34.list"
-        },
-        {
-            "name": "BiliBili",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/BiliBili_rules_7c8a3d9b0e5f21a4.list"
-        },
-        {
-            "name": "GitHub",
-            "url": "https://magicrule.pages.dev/data/_shared/artifacts/GitHub_rules_8ae314ae6a73a225.list"
-        }
-    ],
-    "source": "https://magicrule.pages.dev/#/c/QuantumultX"
+  "note": "Direct links contain a content hash and are only shown on MagicRule after human verification. Refresh a link here when index.json marks the rule needs_link_refresh.",
+  "rules": [
+    {
+      "name": "Advertising",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/Advertising_rules_1cf7e3cc4c64d6c0.list"
+    },
+    {
+      "name": "Google",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/Google_rules_d1123fc9c30418d4.list"
+    },
+    {
+      "name": "Gemini",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/Gemini_rules_636eeb64c51e7ee6.list"
+    },
+    {
+      "name": "AppleIntelligence",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/AppleIntelligence_rules_cec1c792099a44f5.list"
+    },
+    {
+      "name": "Apple",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/Apple_rules_60fc94eb42cdb5a8.list"
+    },
+    {
+      "name": "OpenAI",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/OpenAI_rules_194f9925afa57744.list"
+    },
+    {
+      "name": "Netflix",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/Netflix_rules_6baa6e1abb8b7973.list"
+    },
+    {
+      "name": "GlobalMedia",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/GlobalMedia_rules_7a791c748d79ecb2.list"
+    },
+    {
+      "name": "WeChat",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/WeChat_rules_5edae392a8febe8e.list"
+    },
+    {
+      "name": "CHT",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/CHT_rules_3fc0aea858a0f6b8.list"
+    },
+    {
+      "name": "Line",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/Line_rules_f82449963c701072.list"
+    },
+    {
+      "name": "PayPal",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/PayPal_rules_e65785ef05aceb5a.list"
+    },
+    {
+      "name": "China",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/China_rules_25ebfc04af1afb97.list"
+    },
+    {
+      "name": "BiliBili",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/BiliBili_rules_eaa7f3f129f365c0.list"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://magicrule.pages.dev/data/_shared/artifacts/GitHub_rules_8ae314ae6a73a225.list"
+    }
+  ],
+  "source": "https://magicrule.pages.dev/#/c/QuantumultX"
 }

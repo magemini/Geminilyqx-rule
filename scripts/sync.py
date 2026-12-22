@@ -11,6 +11,7 @@ Flagged rules keep their last good file until sources.json is refreshed.
 
 import hashlib
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -68,6 +69,12 @@ def looks_like_rule_list(data: bytes) -> bool:
 
 
 def main() -> int:
+    if os.environ.get("GITHUB_ACTIONS"):
+        # MagicRule returns 404 to GitHub Actions IPs, so the workflow in
+        # this repo cannot pull upstream. Sync runs elsewhere instead;
+        # exit cleanly without touching index.json.
+        print("skip: upstream blocks GitHub Actions IPs; sync runs outside CI")
+        return 0
     sources = load_json(SOURCES_FILE, {}).get("rules", [])
     if not sources:
         print("sources.json has no rules", file=sys.stderr)
