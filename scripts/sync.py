@@ -22,14 +22,24 @@ SOURCES_FILE = ROOT / "sources.json"
 INDEX_OUT = ROOT / "index.json"
 RULES_DIR = ROOT / "rules"
 MAGICRULE_INDEX = "https://magicrule.pages.dev/data/index/QuantumultX.json"
-USER_AGENT = "magicrule-qx-sync/1.0 (personal rule mirror; daily)"
+USER_AGENT = (
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) "
+    "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+)
 
 
 def fetch(url: str, retries: int = 2) -> bytes:
     last_err = None
     for attempt in range(retries + 1):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept": "*/*",
+                    "Referer": "https://magicrule.pages.dev/",
+                },
+            )
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return resp.read()
         except Exception as err:  # noqa: BLE001 - report and retry
