@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T09:03:42.972077+00:00",
+  "generated_at": "2026-12-23T12:32:07.626167+00:00",
   "source": "https://magicrule.pages.dev/#/c/QuantumultX",
   "rules": [
     {
@@ -7,10 +7,10 @@
       "chinese_name": "去广告",
       "file": "rules/Advertising.list",
       "upstream_url": "https://magicrule.pages.dev/data/_shared/artifacts/Advertising_rules_1cf7e3cc4c64d6c0.list",
-      "index_total_line_count": 256546,
-      "index_rule_updated_at": "2026-12-18T20:30:42+08:00",
-      "content_sha256": "00dbfe441c8a0a7043cd0b56f1a3b682a608454df087ea498a0ac3e16c065fe8",
-      "content_index_updated_at": "2026-12-18T20:30:42+08:00",
+      "index_total_line_count": 255661,
+      "index_rule_updated_at": "2026-12-19T18:01:58+08:00",
+      "content_sha256": "dd401055e453b8d10a1342593361d22abc22bf722823266656c8360cb6cffc37",
+      "content_index_updated_at": "2026-12-19T18:01:58+08:00",
       "needs_link_refresh": false,
       "status": "ok"
     },
@@ -55,10 +55,10 @@
       "chinese_name": "Apple",
       "file": "rules/Apple.list",
       "upstream_url": "https://magicrule.pages.dev/data/_shared/artifacts/Apple_rules_60fc94eb42cdb5a8.list",
-      "index_total_line_count": 1962,
-      "index_rule_updated_at": "2026-12-05T06:12:09+08:00",
-      "content_sha256": "8ebcdfcbcb1491367da61d38f08c17047c1f2344c399c797445f6211732559c7",
-      "content_index_updated_at": "2026-12-05T06:12:09+08:00",
+      "index_total_line_count": 1963,
+      "index_rule_updated_at": "2026-12-19T16:29:30+08:00",
+      "content_sha256": "56a1ea69b883b28efb4617720f33dfe2219a9a1e529a1d4208ed23a8a3e7fb1a",
+      "content_index_updated_at": "2026-12-19T16:29:30+08:00",
       "needs_link_refresh": false,
       "status": "ok"
     },
@@ -67,10 +67,10 @@
       "chinese_name": "OpenAI",
       "file": "rules/OpenAI.list",
       "upstream_url": "https://magicrule.pages.dev/data/_shared/artifacts/OpenAI_rules_194f9925afa57744.list",
-      "index_total_line_count": 57,
-      "index_rule_updated_at": "2026-12-08T07:49:33+08:00",
-      "content_sha256": "f7797a80ae4e7fe4b22fcb432b1c6d6aea24243d8ee3fd16ecc845f2f1e4a8c7",
-      "content_index_updated_at": "2026-12-08T07:49:33+08:00",
+      "index_total_line_count": 58,
+      "index_rule_updated_at": "2026-12-19T11:23:22+08:00",
+      "content_sha256": "1214e1a613f32454f7d7fb94655a41136189198e2e9594ecf2d85bc25221b7f4",
+      "content_index_updated_at": "2026-12-19T11:23:22+08:00",
       "needs_link_refresh": false,
       "status": "ok"
     },
@@ -151,10 +151,10 @@
       "chinese_name": "中国",
       "file": "rules/China.list",
       "upstream_url": "https://magicrule.pages.dev/data/_shared/artifacts/China_rules_25ebfc04af1afb97.list",
-      "index_total_line_count": 10364,
-      "index_rule_updated_at": "2026-12-19T06:14:34+08:00",
-      "content_sha256": "2f5d59eb95409e28f03261bd7e0cdf052d4e8040a89b4c488b160190ab64ab5a",
-      "content_index_updated_at": "2026-12-19T06:14:34+08:00",
+      "index_total_line_count": 10366,
+      "index_rule_updated_at": "2026-12-19T20:20:02+08:00",
+      "content_sha256": "cf208aeebeee07be93e01922d36de2e0aa4c2d5136e02b61b903a61eda915c6f",
+      "content_index_updated_at": "2026-12-19T20:20:02+08:00",
       "needs_link_refresh": false,
       "status": "ok"
     },
@@ -176,11 +176,11 @@
       "file": "rules/GitHub.list",
       "upstream_url": "https://magicrule.pages.dev/data/_shared/artifacts/GitHub_rules_8ae314ae6a73a225.list",
       "index_total_line_count": 74,
-      "index_rule_updated_at": "2026-12-16T14:21:10+08:00",
+      "index_rule_updated_at": "2026-12-23T16:58:06+08:00",
       "content_sha256": "dfc1727f58b92fc9937eb1442bde18ab3dafcb0abb2fbd16bf2732e310cf688f",
       "content_index_updated_at": "2026-12-16T14:21:10+08:00",
-      "needs_link_refresh": false,
-      "status": "ok"
+      "needs_link_refresh": true,
+      "status": "upstream_updated_link_may_be_stale"
     }
   ]
 }

@@ -1,9 +1,9 @@
 # NAME: OpenAI
 # AUTHOR: MagicRule
 # REPO: https://magicrule.pages.dev
-# UPDATED: 2026-12-07 05:32:24
+# UPDATED: 2026-12-19 11:23:22
 # HOST: 14
-# HOST-SUFFIX: 34
+# HOST-SUFFIX: 35
 # HOST-KEYWORD: 4
 # IP-CIDR: 3
 # IP6-CIDR: 1
@@ -49,6 +49,7 @@ HOST-SUFFIX,openai.com.cdn.cloudflare.net,OpenAI
 HOST-SUFFIX,openai.org,OpenAI
 HOST-SUFFIX,openaiapi-site.azureedge.net,OpenAI
 HOST-SUFFIX,openaicom.imgix.net,OpenAI
+HOST-SUFFIX,openaifoundation.org,OpenAI
 HOST-SUFFIX,openaimerge.com,OpenAI
 HOST-SUFFIX,searchgpt.com,OpenAI
 HOST-SUFFIX,segment.io,OpenAI

@@ -1,9 +1,9 @@
 # NAME: China
 # AUTHOR: MagicRule
 # REPO: https://magicrule.pages.dev
-# UPDATED: 2026-12-19 06:14:34
+# UPDATED: 2026-12-23 16:59:51
 # HOST: 20
-# HOST-SUFFIX: 6479
+# HOST-SUFFIX: 6483
 # HOST-WILDCARD: 2
 # HOST-KEYWORD: 10
 # USER-AGENT: 30
@@ -2215,6 +2215,8 @@ HOST-SUFFIX,finzfin.com,China
 HOST-SUFFIX,fir.im,China
 HOST-SUFFIX,fixdown.com,China
 HOST-SUFFIX,fjsen.com,China
+HOST-SUFFIX,flashcat.cloud,China
+HOST-SUFFIX,flashduty.com,China
 HOST-SUFFIX,fliggy.com,China
 HOST-SUFFIX,flxdns.com,China
 HOST-SUFFIX,fly-airchina.com,China
@@ -4924,6 +4926,7 @@ HOST-SUFFIX,steam302.xyz,China
 HOST-SUFFIX,steamchina.com,China
 HOST-SUFFIX,steampp.net,China
 HOST-SUFFIX,steamserver.net,China
+HOST-SUFFIX,stepfun.com,China
 HOST-SUFFIX,stkfanli.com,China
 HOST-SUFFIX,sto-express.com,China
 HOST-SUFFIX,stockstar.com,China
@@ -5436,6 +5439,7 @@ HOST-SUFFIX,uniontech.com,China
 HOST-SUFFIX,unisdigital.com,China
 HOST-SUFFIX,unisemicon.com,China
 HOST-SUFFIX,unisoc.com,China
+HOST-SUFFIX,unisound.com,China
 HOST-SUFFIX,unispc.com,China
 HOST-SUFFIX,uniswdc.com,China
 HOST-SUFFIX,uoj.ac,China
