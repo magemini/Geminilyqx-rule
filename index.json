@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T02:13:54.236671+00:00",
+  "generated_at": "2026-12-25T12:10:46.682789+00:00",
   "source": "https://magicrule.pages.dev/#/c/QuantumultX",
   "rules": [
     {
@@ -7,10 +7,10 @@
       "chinese_name": "去广告",
       "file": "rules/Advertising.list",
       "upstream_url": "https://magicrule.pages.dev/data/_shared/artifacts/Advertising_rules_1cf7e3cc4c64d6c0.list",
-      "index_total_line_count": 258724,
-      "index_rule_updated_at": "2026-12-25T03:45:21+08:00",
-      "content_sha256": "0fa4a6dc87065d2ba1c5cb168244cfc6f9b55a101ebf4c3cfa739af580983ec7",
-      "content_index_updated_at": "2026-12-25T03:45:21+08:00",
+      "index_total_line_count": 258863,
+      "index_rule_updated_at": "2026-12-25T14:52:09+08:00",
+      "content_sha256": "fbf812159362e445e9ba672de80632a0c81f3d22534685db6d1d27a059d108e7",
+      "content_index_updated_at": "2026-12-25T14:52:09+08:00",
       "needs_link_refresh": false,
       "status": "ok"
     },
@@ -151,10 +151,10 @@
       "chinese_name": "中国",
       "file": "rules/China.list",
       "upstream_url": "https://magicrule.pages.dev/data/_shared/artifacts/China_rules_25ebfc04af1afb97.list",
-      "index_total_line_count": 10374,
-      "index_rule_updated_at": "2026-12-25T01:53:33+08:00",
-      "content_sha256": "0ad717db202eaaff636b8341a71834f2916fd36fb34db6e8ff5dc61ae3b2af9d",
-      "content_index_updated_at": "2026-12-25T01:53:33+08:00",
+      "index_total_line_count": 10371,
+      "index_rule_updated_at": "2026-12-25T08:48:57+08:00",
+      "content_sha256": "87d8e545f781524ca69b56cc9c52e35b5c38a916f70a2c90964b1aad5b0425c2",
+      "content_index_updated_at": "2026-12-25T08:48:57+08:00",
       "needs_link_refresh": false,
       "status": "ok"
     },
