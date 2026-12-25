@@ -1,9 +1,9 @@
 # NAME: CHT
 # AUTHOR: MagicRule
 # REPO: https://magicrule.pages.dev
-# UPDATED: 2026-11-28 18:27:47
+# UPDATED: 2026-12-23 22:58:09
 # HOST: 1
-# HOST-SUFFIX: 13
+# HOST-SUFFIX: 14
 
 HOST,litvfreemobile-hichannel.cdn.hinet.net,CHT
 HOST-SUFFIX,apl-hamivideo.cdn.hinet.net,CHT
@@ -15,6 +15,7 @@ HOST-SUFFIX,hamivideo.hinet.net,CHT
 HOST-SUFFIX,hinet.net,CHT
 HOST-SUFFIX,litv.tv,CHT
 HOST-SUFFIX,mobilelive-hamivideo.cdn.hinet.net,CHT
+HOST-SUFFIX,ofiii.com,CHT
 HOST-SUFFIX,scc.ott.hinet.net,CHT
 HOST-SUFFIX,static-hamivideo.cdn.hinet.net,CHT
 HOST-SUFFIX,weblive-hamivideo.cdn.hinet.net,CHT
