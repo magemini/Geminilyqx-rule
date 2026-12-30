@@ -1,27 +1,44 @@
 # Geminilyqx-rule
 
-把 [MagicRule](https://magicrule.pages.dev/#/c/QuantumultX) QuantumultX 分类里常用的 15 条分流规则同步到 GitHub，方便在 Quantumult X 里用稳定的 raw 直链引用。
+把 [mingforge（Ordiluna）](https://mingforge.github.io/) QuantumultX 客户端里常用的 15 条分流规则同步到 GitHub，方便在 Quantumult X 里用稳定的 raw 直链引用。上游仓库为 [mingforge/ios-rules](https://github.com/mingforge/ios-rules)。
 
 同步的规则：Advertising、Google、Gemini、AppleIntelligence、Apple、OpenAI、Netflix、GlobalMedia、WeChat、CHT、Line、PayPal、China、BiliBili、GitHub。
 
-- 规则文件在 `rules/` 目录，一条规则一个 `.list` 文件，文件名即规则名，如 `rules/WeChat.list`、`rules/Advertising.list`。
-- `sources.json` 记录每条规则当前的上游直链；`index.json` 记录中文名、条数、更新时间和同步状态。
-- 每天自动同步一次，有变化才提交。MagicRule 会挡 GitHub Actions 的 IP（拉取返回 404），所以同步不在 Actions 里跑，仓库里的 workflow 已在脚本中设为跳过。
+- 规则文件在 `rules/` 目录，一条规则一个 `.list` 文件，文件名即规则名，如 `rules/WeChat.list`、`rules/Advertising.list`。每条都是完整单文件，不拆分。
+- `sources.json` 记录每条规则当前的上游直链；`index.json` 记录条数、大小、内容哈希和同步状态。
+- 每天自动同步一次，有变化才提交。AppleIntelligence 在上游属于 Extra 规则，本仓库文件名保持 `AppleIntelligence.list`。
 
 ## 在 Quantumult X 中引用
 
-在配置文件的 `[filter_remote]` 段加入需要的规则，例如：
+在配置文件的 `[filter_remote]` 段加入下面的规则（策略按当前 QX 配置填写，可按自己的策略组名修改）：
 
 ```ini
+[filter_remote]
 https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Advertising.list, tag=Advertising, force-policy=REJECT, update-interval=86400, enabled=true
 https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Google.list, tag=Google, force-policy=台湾, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Gemini.list, tag=Gemini, force-policy=台湾, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/AppleIntelligence.list, tag=AppleIntelligence, force-policy=台湾, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Apple.list, tag=Apple, force-policy=苹果服务, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/OpenAI.list, tag=OpenAI, force-policy=台湾, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Netflix.list, tag=Netflix, force-policy=Netflix, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/GlobalMedia.list, tag=GlobalMedia, force-policy=国际媒体, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/GitHub.list, tag=GitHub, force-policy=全球加速, update-interval=86400, enabled=true
 https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/WeChat.list, tag=WeChat, force-policy=DIRECT, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/CHT.list, tag=CHT, force-policy=台湾, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/Line.list, tag=Line, force-policy=台湾, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/PayPal.list, tag=PayPal, force-policy=DIRECT, update-interval=86400, enabled=true
+https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/China.list, tag=China, force-policy=DIRECT, update-interval=86400, enabled=true
+# BiliBili 已同步但按原配置保持未启用；要用时去掉行首 # 并把 force-policy 改成你的哔哩哔哩策略组
+# https://raw.githubusercontent.com/magemini/Geminilyqx-rule/main/rules/BiliBili.list, tag=BiliBili, force-policy=DIRECT, update-interval=86400, enabled=false
 ```
 
-把 `force-policy` 换成你自己配置里的策略组名即可；不写 `force-policy` 时，使用规则文件内自带的策略名（即规则名本身），需要在 `[policy]` 里有同名策略组。注意顺序：去广告规则放前面，直连规则（WeChat、PayPal、China）按原配置顺序排。
+说明：
+
+- GitHub 一条暂填“全球加速”，尚未确认；想走台湾就改成 `force-policy=台湾`。
+- BiliBili 默认注释未启用，需要时去掉行首 `#` 并改成合适的策略。
 
 ## 同步机制与限制
 
-- 上游直链带内容哈希、会随规则更新变化，且只在 MagicRule 站内通过人机验证后显示，所以直链记录在 `sources.json` 里人工维护，脚本每天按这些直链拉取并核对公开索引的更新时间。
-- 若某条规则上游已更新但直链内容没变（或直链失效），`index.json` 里该条会标记 `needs_link_refresh: true`，仓库保留上一版文件，等人工补拿新直链后恢复更新。
-- 本仓库为个人学习自用镜像，规则内容版权归 MagicRule 及各规则文件头中标注的上游项目所有，请勿商用或推广。
+- 上游直链是 mingforge/ios-rules 仓库里的稳定路径，记录在 `sources.json`；脚本每天按这些直链拉取、校验并比对内容哈希，只更新有变化的文件。
+- 某条拉取失败时保留上一版文件，`index.json` 里该条标记 `fetch_failed_kept_previous`，下一轮再试。
+- 本仓库为个人学习自用镜像，规则内容版权归 mingforge 及各规则文件头中标注的上游项目所有，请勿商用或推广。

@@ -1,66 +1,67 @@
 {
-  "note": "Direct links contain a content hash and are only shown on MagicRule after human verification. Refresh a link here when index.json marks the rule needs_link_refresh.",
+  "note": "QuantumultX client rules from mingforge (Ordiluna). Raw direct links are stable paths in the mingforge/ios-rules repository. AppleIntelligence is an Extra rule upstream; the local file keeps the name AppleIntelligence.list.",
   "rules": [
     {
       "name": "Advertising",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/Advertising_rules_1cf7e3cc4c64d6c0.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/Advertising/Advertising.list"
     },
     {
       "name": "Google",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/Google_rules_d1123fc9c30418d4.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/Google/Google.list"
     },
     {
       "name": "Gemini",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/Gemini_rules_636eeb64c51e7ee6.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/Gemini/Gemini.list"
     },
     {
       "name": "AppleIntelligence",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/AppleIntelligence_rules_cec1c792099a44f5.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/Extra/QuantumultX/A/apple-intelligence/apple-intelligence.list"
     },
     {
       "name": "Apple",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/Apple_rules_60fc94eb42cdb5a8.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/Apple/Apple.list"
     },
     {
       "name": "OpenAI",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/OpenAI_rules_194f9925afa57744.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/OpenAI/OpenAI.list"
     },
     {
       "name": "Netflix",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/Netflix_rules_6baa6e1abb8b7973.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/Netflix/Netflix.list"
     },
     {
       "name": "GlobalMedia",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/GlobalMedia_rules_7a791c748d79ecb2.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/GlobalMedia/GlobalMedia.list"
     },
     {
       "name": "WeChat",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/WeChat_rules_5edae392a8febe8e.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/WeChat/WeChat.list"
     },
     {
       "name": "CHT",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/CHT_rules_3fc0aea858a0f6b8.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/CHT/CHT.list"
     },
     {
       "name": "Line",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/Line_rules_f82449963c701072.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/Line/Line.list"
     },
     {
       "name": "PayPal",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/PayPal_rules_e65785ef05aceb5a.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/PayPal/PayPal.list"
     },
     {
       "name": "China",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/China_rules_25ebfc04af1afb97.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/China/China.list"
     },
     {
       "name": "BiliBili",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/BiliBili_rules_eaa7f3f129f365c0.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/BiliBili/BiliBili.list"
     },
     {
       "name": "GitHub",
-      "url": "https://magicrule.pages.dev/data/_shared/artifacts/GitHub_rules_8ae314ae6a73a225.list"
+      "url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/GitHub/GitHub.list"
     }
   ],
-  "source": "https://magicrule.pages.dev/#/c/QuantumultX"
+  "source": "https://mingforge.github.io/",
+  "upstream_repo": "https://github.com/mingforge/ios-rules"
 }

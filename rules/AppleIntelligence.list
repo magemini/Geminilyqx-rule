@@ -1,13 +1,9 @@
-# NAME: AppleIntelligence
-# AUTHOR: MagicRule
-# REPO: https://magicrule.pages.dev/
-# UPDATED: 2026-11-28 18:28:54
-# HOST: 5
-# HOST-SUFFIX: 1
-
-HOST,apple-relay.apple.com,AppleIntelligence
-HOST,apple-relay.cloudflare.com,AppleIntelligence
-HOST,apple-relay.fastly-edge.com,AppleIntelligence
-HOST,apple-relay.mask.apple-dns.net,AppleIntelligence
-HOST,gspe1-ssl.ls.apple.com,AppleIntelligence
-HOST-SUFFIX,siri.apple.com,AppleIntelligence
+# NAME: apple-intelligence
+# AUTHOR: mingforge
+# REPO: https://github.com/mingforge/ios-rules
+# NOTE: no main-directory service existed for this app; kept in the Extra layer (rule/Extra/) so the main directories stay browsable. QX policy defaults to Proxy (see rule/MANIFEST.md).
+HOST,apple-relay.apple.com,Proxy
+HOST,apple-relay.cloudflare.com,Proxy
+HOST,apple-relay.fastly-edge.com,Proxy
+HOST,apple-relay.mask.apple-dns.net,Proxy
+HOST,gspe1-ssl.ls.apple.com,Proxy

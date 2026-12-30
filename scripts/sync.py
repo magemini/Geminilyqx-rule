@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Sync selected QuantumultX rules from MagicRule into rules/.
+"""Sync selected QuantumultX rules from mingforge (Ordiluna) into rules/.
 
-Upstream direct links contain a content hash and are only shown on the
-MagicRule site after human verification, so they are recorded manually in
-sources.json. This script fetches those links daily, checks the public
-index for upstream updates, and flags rules whose link may be stale
-(upstream updated but the fetched content did not change, or link failed).
-Flagged rules keep their last good file until sources.json is refreshed.
+Upstream is the mingforge/ios-rules GitHub repository (site:
+https://mingforge.github.io/). Direct raw links are recorded in
+sources.json. This script fetches each link, validates it looks like a
+Quantumult X rule list, compares SHA-256 against index.json, and only rewrites
+files whose content changed. A failed fetch keeps the last good file.
+index.json is only rewritten when something changed (or it does not yet
+describe the mingforge source), so a no-change run leaves the tree clean.
 """
 
 import hashlib
@@ -22,11 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCES_FILE = ROOT / "sources.json"
 INDEX_OUT = ROOT / "index.json"
 RULES_DIR = ROOT / "rules"
-MAGICRULE_INDEX = "https://magicrule.pages.dev/data/index/QuantumultX.json"
-USER_AGENT = (
-    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) "
-    "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
-)
+SOURCE = "https://mingforge.github.io/"
+USER_AGENT = "Geminilyqx-rule-sync/1.0 (+https://github.com/magemini/Geminilyqx-rule)"
 
 
 def fetch(url: str, retries: int = 2) -> bytes:
@@ -34,14 +32,11 @@ def fetch(url: str, retries: int = 2) -> bytes:
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(
-                url,
-                headers={
-                    "User-Agent": USER_AGENT,
-                    "Accept": "*/*",
-                    "Referer": "https://magicrule.pages.dev/",
-                },
+                url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"}
             )
             with urllib.request.urlopen(req, timeout=30) as resp:
+                if resp.status != 200:
+                    raise ValueError(f"HTTP {resp.status}")
                 return resp.read()
         except Exception as err:  # noqa: BLE001 - report and retry
             last_err = err
@@ -57,149 +52,105 @@ def load_json(path: Path, default):
         return default
 
 
-def looks_like_rule_list(data: bytes) -> bool:
-    try:
-        text = data.decode("utf-8")
-    except UnicodeDecodeError:
-        return False
+def rule_lines(data: bytes) -> list:
+    text = data.decode("utf-8")  # raises on non-UTF-8
     if "<html" in text[:512].lower():
-        return False
-    markers = ("HOST,", "HOST-SUFFIX,", "HOST-KEYWORD,", "IP-CIDR,", "IP6-CIDR,", "URL-REGEX,")
-    return any(marker in text for marker in markers)
+        raise ValueError("response looks like HTML, not a rule list")
+    return [
+        line.strip()
+        for line in text.splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    ]
 
 
-MAX_FILE_BYTES = 50_000_000  # keep each rule in a single file
-
-
-def rule_files(name: str, data: bytes) -> list:
-    """Return [(filename, content)] splitting oversized lists into parts.
-
-    A single huge file (e.g. Advertising, ~11 MB) cannot be pushed through
-    the GitHub connector (HTTP 413), so it is stored as name-1.list,
-    name-2.list, ... and referenced as several filter_remote entries.
-    """
-    if len(data) <= MAX_FILE_BYTES:
-        return [(f"{name}.list", data)]
-    lines = data.splitlines(keepends=True)
-    parts = []
-    current = []
-    size = 0
-    for line in lines:
-        if size + len(line) > MAX_FILE_BYTES and current:
-            parts.append(b"".join(current))
-            current, size = [], 0
-        current.append(line)
-        size += len(line)
-    if current:
-        parts.append(b"".join(current))
-    total = len(parts)
-    result = []
-    for i, part in enumerate(parts, 1):
-        header = f"# NAME: {name} (part {i}/{total})\n".encode()
-        result.append((f"{name}-{i}.list", header + part))
-    return result
+def looks_like_rule_list(lines: list) -> bool:
+    markers = (
+        "HOST,", "HOST-SUFFIX,", "HOST-KEYWORD,", "HOST-WILDCARD,",
+        "IP-CIDR,", "IP6-CIDR,", "IP-ASN,", "USER-AGENT,", "GEOIP,",
+    )
+    return any(line.startswith(markers) for line in lines)
 
 
 def main() -> int:
     if os.environ.get("GITHUB_ACTIONS"):
-        # MagicRule returns 404 to GitHub Actions IPs, so the workflow in
-        # this repo cannot pull upstream. Sync runs elsewhere instead;
-        # exit cleanly without touching index.json.
-        print("skip: upstream blocks GitHub Actions IPs; sync runs outside CI")
+        # Sync runs from the scheduled job outside CI; the workflow in
+        # this repo is kept as a no-op so the two never race to commit.
+        print("skip: sync runs outside CI")
         return 0
-    sources = load_json(SOURCES_FILE, {}).get("rules", [])
+    sources_doc = load_json(SOURCES_FILE, {})
+    sources = sources_doc.get("rules", [])
     if not sources:
         print("sources.json has no rules", file=sys.stderr)
         return 1
 
-    # Public index: names / counts / update times for all QuantumultX rules.
-    index_by_name = {}
-    try:
-        index = json.loads(fetch(MAGICRULE_INDEX).decode("utf-8"))
-        for rule in index.get("rules", []):
-            index_by_name[rule.get("name")] = rule
-        print(f"index ok: {index.get('total')} rules, updated {index.get('updated_at')}")
-    except Exception as err:  # noqa: BLE001
-        print(f"warning: could not fetch MagicRule index: {err}", file=sys.stderr)
-
-    previous = {r["name"]: r for r in load_json(INDEX_OUT, {}).get("rules", [])}
+    previous_doc = load_json(INDEX_OUT, {})
+    previous = {r["name"]: r for r in previous_doc.get("rules", [])}
+    source_changed = previous_doc.get("source") != SOURCE
     RULES_DIR.mkdir(exist_ok=True)
 
     results = []
+    changed_names = []
+    failed_names = []
     for source in sources:
         name = source["name"]
         url = source["url"]
-        meta = index_by_name.get(name, {})
         prev = previous.get(name, {})
+        target = RULES_DIR / f"{name}.list"
         entry = {
             "name": name,
-            "chinese_name": meta.get("chinese_name"),
-            "file": prev.get("file", f"rules/{name}.list"),
+            "file": f"rules/{name}.list",
             "upstream_url": url,
-            "index_total_line_count": meta.get("total_line_count"),
-            "index_rule_updated_at": meta.get("rule_updated_at"),
+            "bytes": prev.get("bytes"),
+            "rule_count": prev.get("rule_count"),
             "content_sha256": prev.get("content_sha256"),
-            "content_index_updated_at": prev.get("content_index_updated_at"),
-            "needs_link_refresh": False,
             "status": "ok",
         }
-
         try:
             data = fetch(url)
-            if not looks_like_rule_list(data):
-                raise ValueError("response does not look like a QX rule list")
+            lines = rule_lines(data)
+            if not lines or not looks_like_rule_list(lines):
+                raise ValueError("response does not look like a Quantumult X rule list")
         except Exception as err:  # noqa: BLE001
             entry["status"] = "fetch_failed_kept_previous"
-            entry["needs_link_refresh"] = True
             entry["error"] = str(err)
+            failed_names.append(name)
             print(f"{name}: fetch failed ({err}); keeping previous file")
             results.append(entry)
-            time.sleep(0.5)
             continue
 
         sha = hashlib.sha256(data).hexdigest()
-        files = rule_files(name, data)
-        entry["file"] = [f"rules/{fn}" for fn, _ in files]
-        if len(files) == 1:
-            entry["file"] = entry["file"][0]
-        changed = sha != prev.get("content_sha256") or any(
-            not (RULES_DIR / fn).exists() for fn, _ in files
-        )
-        if changed:
-            for fn, content in files:
-                target = RULES_DIR / fn
-                tmp = target.with_suffix(".list.tmp")
-                tmp.write_bytes(content)
-                tmp.replace(target)
-            entry["content_index_updated_at"] = meta.get("rule_updated_at")
-            print(f"{name}: updated ({len(data)} bytes, {len(files)} file(s))")
-        else:
-            # Content unchanged. If the index says the rule was updated
-            # after the version we hold, the hashed link is probably stale.
-            idx_time = meta.get("rule_updated_at")
-            held_time = prev.get("content_index_updated_at")
-            if idx_time and held_time and idx_time > held_time:
-                entry["needs_link_refresh"] = True
-                entry["status"] = "upstream_updated_link_may_be_stale"
-                print(f"{name}: upstream updated at {idx_time}, link may be stale")
-            else:
-                print(f"{name}: unchanged")
+        entry["bytes"] = len(data)
+        entry["rule_count"] = len(lines)
         entry["content_sha256"] = sha
+        if sha != prev.get("content_sha256") or not target.exists():
+            tmp = target.with_suffix(".list.tmp")
+            tmp.write_bytes(data)
+            tmp.replace(target)
+            changed_names.append(name)
+            print(f"{name}: updated ({len(data)} bytes, {len(lines)} rules)")
+        else:
+            print(f"{name}: unchanged ({len(lines)} rules)")
         results.append(entry)
-        time.sleep(0.5)  # be gentle with the upstream site
+        time.sleep(0.3)  # be gentle with the upstream host
 
-    output = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "source": "https://magicrule.pages.dev/#/c/QuantumultX",
-        "rules": results,
-    }
-    INDEX_OUT.write_text(
-        json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    if changed_names or failed_names or source_changed or not INDEX_OUT.exists():
+        output = {
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "source": SOURCE,
+            "upstream_repo": sources_doc.get("upstream_repo"),
+            "rules": results,
+        }
+        INDEX_OUT.write_text(
+            json.dumps(output, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    else:
+        print("index.json unchanged")
 
-    stale = [r["name"] for r in results if r["needs_link_refresh"]]
-    if stale:
-        print(f"needs link refresh: {', '.join(stale)}")
+    print(f"changed: {', '.join(changed_names) if changed_names else 'none'}")
+    if failed_names:
+        print(f"failed: {', '.join(failed_names)}", file=sys.stderr)
+        return 1
     return 0
 
 
