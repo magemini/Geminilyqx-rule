@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T12:23:12.712871+00:00",
+  "generated_at": "2026-12-31T12:10:35.238111+00:00",
   "source": "https://mingforge.github.io/",
   "upstream_repo": "https://github.com/mingforge/ios-rules",
   "rules": [
@@ -16,9 +16,9 @@
       "name": "Google",
       "file": "rules/Google.list",
       "upstream_url": "https://raw.githubusercontent.com/mingforge/ios-rules/main/rule/QuantumultX/Google/Google.list",
-      "bytes": 50619,
-      "rule_count": 1474,
-      "content_sha256": "cd92f0fe48d6200400e14f2da00a5ac85b5625e82c233758ce62b6bb59f27792",
+      "bytes": 50690,
+      "rule_count": 1476,
+      "content_sha256": "f7462f93b450ea7094110b3f8aa9f1d3c90e2aa9f22f9e2811a8102076490bae",
       "status": "ok"
     },
     {
